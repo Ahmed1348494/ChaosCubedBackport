@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "chaoscubedbackport",
+  "version": "${version}",
+  "name": "Chaos Cubed Backport",
+  "description": "A community backport project for selected newer Minecraft features on Fabric 1.21.11.",
+  "authors": ["Ahmed1348494"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.ahmed1348494.chaoscubedbackport.ChaosCubedBackport"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
