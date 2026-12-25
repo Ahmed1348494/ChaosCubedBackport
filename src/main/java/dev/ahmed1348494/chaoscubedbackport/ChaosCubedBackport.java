@@ -13,6 +13,7 @@ public final class ChaosCubedBackport implements ModInitializer {
         ModBlocks.initialize();
         ModEntities.initialize();
         ModItems.initialize();
+        ChaosFlightCommand.register();
         LOGGER.info("Chaos Cubed Backport initialized.");
     }
 }

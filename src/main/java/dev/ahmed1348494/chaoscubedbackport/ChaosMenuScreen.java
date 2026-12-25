@@ -12,30 +12,29 @@ public final class ChaosMenuScreen extends Screen {
 
     @Override
     protected void init() {
-        int centerX = this.width / 2;
-        int centerY = this.height / 2;
-        int leftX = centerX - 145;
-        int rightX = centerX + 5;
-        int firstY = centerY - 42;
+        int buttonWidth = Math.min(140, (this.width - 30) / 2);
+        int leftX = (this.width - (buttonWidth * 2 + 10)) / 2;
+        int rightX = leftX + buttonWidth + 10;
+        int firstY = this.height / 2 - 42;
 
-        addCommandButton(leftX, firstY, "flight", "gamemode creative");
-        addCommandButton(rightX, firstY, "survival", "gamemode survival");
-        addTrainingButton(leftX, firstY + 25);
-        addCommandButton(rightX, firstY + 25, "night_vision",
+        addCommandButton(leftX, firstY, buttonWidth, "flight", "chaosflight");
+        addCommandButton(rightX, firstY, buttonWidth, "survival", "gamemode survival");
+        addTrainingButton(leftX, firstY + 25, buttonWidth);
+        addCommandButton(rightX, firstY + 25, buttonWidth, "night_vision",
                 "effect give @s minecraft:night_vision 999999 0 true");
-        addCommandButton(leftX, firstY + 50, "fire_resistance",
+        addCommandButton(leftX, firstY + 50, buttonWidth, "fire_resistance",
                 "effect give @s minecraft:fire_resistance 999999 0 true");
-        addCommandButton(rightX, firstY + 50, "heal",
+        addCommandButton(rightX, firstY + 50, buttonWidth, "heal",
                 "effect give @s minecraft:instant_health 1 1 true");
-        addCommandButton(leftX, firstY + 75, "clear_effects",
+        addCommandButton(leftX, firstY + 75, buttonWidth, "clear_effects",
                 "effect clear @s");
         this.addDrawableChild(ButtonWidget.builder(
                 Text.translatable("screen.chaoscubedbackport.menu.close"),
                 button -> this.close()
-        ).dimensions(rightX, firstY + 75, 140, 20).build());
+        ).dimensions(rightX, firstY + 75, buttonWidth, 20).build());
     }
 
-    private void addCommandButton(int x, int y, String key, String command) {
+    private void addCommandButton(int x, int y, int width, String key, String command) {
         this.addDrawableChild(ButtonWidget.builder(
                 Text.translatable("screen.chaoscubedbackport.menu." + key),
                 button -> {
@@ -43,16 +42,16 @@ public final class ChaosMenuScreen extends Screen {
                             && this.client.isInSingleplayer()) {
                         this.client.player.networkHandler.sendChatCommand(command);
                         button.setMessage(Text.translatable(
-                                "screen.chaoscubedbackport.menu." + key + "_done"));
+                                "screen.chaoscubedbackport.menu.command_sent"));
                     } else {
                         button.setMessage(Text.translatable(
                                 "screen.chaoscubedbackport.menu.singleplayer_only"));
                     }
                 }
-        ).dimensions(x, y, 140, 20).build());
+        ).dimensions(x, y, width, 20).build());
     }
 
-    private void addTrainingButton(int x, int y) {
+    private void addTrainingButton(int x, int y, int width) {
         this.addDrawableChild(ButtonWidget.builder(
                 Text.translatable("screen.chaoscubedbackport.menu.training"),
                 button -> {
@@ -63,13 +62,13 @@ public final class ChaosMenuScreen extends Screen {
                         this.client.player.networkHandler.sendChatCommand(
                                 "effect give @s minecraft:jump_boost 60 1 true");
                         button.setMessage(Text.translatable(
-                                "screen.chaoscubedbackport.menu.training_enabled"));
+                                "screen.chaoscubedbackport.menu.command_sent"));
                     } else {
                         button.setMessage(Text.translatable(
                                 "screen.chaoscubedbackport.menu.singleplayer_only"));
                     }
                 }
-        ).dimensions(x, y, 140, 20).build());
+        ).dimensions(x, y, width, 20).build());
     }
 
     @Override
