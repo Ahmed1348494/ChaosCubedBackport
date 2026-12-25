@@ -1,7 +1,10 @@
 package dev.ahmed1348494.chaoscubedbackport;
 
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
@@ -20,6 +23,13 @@ public final class ModEntities {
     );
 
     public static void initialize() {
+        FabricDefaultAttributeRegistry.register(
+                SULFUR_CUBE,
+                MobEntity.createMobAttributes()
+                        .add(EntityAttributes.MAX_HEALTH, 24.0)
+                        .add(EntityAttributes.MOVEMENT_SPEED, 0.22)
+                        .add(EntityAttributes.ATTACK_DAMAGE, 4.0)
+        );
         ChaosCubedBackport.LOGGER.info("Registering Chaos Cubed entities");
     }
 
