@@ -17,7 +17,7 @@ import net.minecraft.util.Identifier;
 public final class ModBlocks {
     public static final Block SULFUR_BLOCK = registerBlock("sulfur_block");
     public static final Block CINNABAR_BLOCK = registerBlock("cinnabar_block");
-    public static final Block POTENT_SULFUR_BLOCK = registerBlock("potent_sulfur_block");
+    public static final Block POTENT_SULFUR_BLOCK = register("potent_sulfur_block", new PotentSulfurBlock(settings()));
 
     public static final Block POLISHED_SULFUR = registerBlock("polished_sulfur");
     public static final Block SULFUR_BRICKS = registerBlock("sulfur_bricks");
