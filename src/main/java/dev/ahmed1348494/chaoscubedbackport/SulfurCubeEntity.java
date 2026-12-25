@@ -53,7 +53,7 @@ public final class SulfurCubeEntity extends SlimeEntity {
         if (block == net.minecraft.block.Blocks.AIR) return;
         ItemStack returned = new ItemStack(block);
         if (!player.getInventory().insertStack(returned)) {
-            this.dropStack(returned);
+            player.dropItem(returned, false);
         }
         this.dataTracker.set(HELD_BLOCK, "");
         this.setAiDisabled(false);
@@ -64,7 +64,7 @@ public final class SulfurCubeEntity extends SlimeEntity {
         ItemStack held = player.getStackInHand(hand);
 
         if (hasAbsorbedBlock() && held.isOf(Items.SHEARS)) {
-            if (!this.getWorld().isClient) {
+            if (!this.getEntityWorld().isClient) {
                 removeAbsorbedBlock(player);
                 held.damage(1, player);
             }
@@ -77,7 +77,7 @@ public final class SulfurCubeEntity extends SlimeEntity {
                     || block == net.minecraft.block.Blocks.BARRIER) {
                 return ActionResult.PASS;
             }
-            if (!this.getWorld().isClient) {
+            if (!this.getEntityWorld().isClient) {
                 setAbsorbedBlock(block);
                 if (!player.isCreative()) held.decrement(1);
             }
@@ -101,10 +101,6 @@ public final class SulfurCubeEntity extends SlimeEntity {
         this.setAiDisabled(!id.isEmpty());
     }
 
-    /**
-     * Sulfur Cubes are adapted to the hot environments around sulfur deposits.
-     * They cannot be damaged by fire or lava.
-     */
     @Override
     public boolean isFireImmune() {
         return true;
