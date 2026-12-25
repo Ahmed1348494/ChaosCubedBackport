@@ -31,6 +31,8 @@ public final class ModEntities {
                         .add(EntityAttributes.MAX_HEALTH, 24.0)
                         .add(EntityAttributes.MOVEMENT_SPEED, 0.22)
                         .add(EntityAttributes.ATTACK_DAMAGE, 4.0)
+                        .add(EntityAttributes.KNOCKBACK_RESISTANCE, 0.15)
+                        .add(EntityAttributes.FOLLOW_RANGE, 24.0)
         );
 
         // Natural appearance in Overworld biomes; spawn egg remains available too.

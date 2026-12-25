@@ -11,6 +11,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.registry.Registries;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
@@ -65,6 +66,7 @@ public final class SulfurCubeEntity extends SlimeEntity {
             player.dropItem(returned, false);
         }
         this.dataTracker.set(HELD_BLOCK, "");
+        this.playSound(SoundEvents.BLOCK_SLIME_BLOCK_PLACE, 0.7F, 0.85F);
     }
 
     @Override
@@ -89,6 +91,7 @@ public final class SulfurCubeEntity extends SlimeEntity {
             }
             if (!this.getEntityWorld().isClient()) {
                 setAbsorbedBlock(block);
+                this.playSound(SoundEvents.BLOCK_SLIME_BLOCK_PLACE, 0.7F, 1.15F);
                 if (!player.isCreative()) held.decrement(1);
             }
             return ActionResult.SUCCESS;

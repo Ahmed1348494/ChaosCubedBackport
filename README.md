@@ -7,7 +7,8 @@ A community Fabric project targeting **Minecraft Java 1.21.11**. It is an experi
 - 22 registered Sulfur/Cinnabar blocks, including polished, brick, chiseled, stair, slab, and wall variants.
 - Arabic and English block/item translations, blockstates, models, loot tables, and crafting/stonecutter recipes.
 - Potent Sulfur experimental behavior: bubbles, connected-water nausea spread, and geyser-style impulses near magma/lava.
-- Sulfur Cube entity registration, spawn egg, custom texture/renderer, health/movement/attack attributes, Overworld spawn entries, and fire immunity.
+- Sulfur Cube entity registration, spawn egg, custom texture/renderer, tuned health/movement/attack/follow-range/knockback attributes, Overworld spawn entries, and fire immunity.
+- Sulfur Cube absorption/release interactions now have slime-block feedback sounds.
 - Sulfur Cube can absorb a held block item, display the carried block above itself, and return it when sheared. Blocks containing block-entity data (such as containers) are refused to avoid losing stored data.
 - Chaos Menu opens with **Right Shift**.
 - Training button grants Speed and Jump Boost for 60 seconds in singleplayer (requires cheats).
@@ -15,7 +16,7 @@ A community Fabric project targeting **Minecraft Java 1.21.11**. It is an experi
 
 ## Known limitations
 
-- The carried-block visual is implemented through the 1.21.11 render-command queue, but its appearance and positioning still need in-game visual testing.
+- A dedicated carried-block visual is not yet confirmed in the current renderer; the carried block is stored and can be returned, and a proper visual pass remains on the roadmap.
 - Sulfur Spike currently reuses pointed-dripstone behavior and placeholder visuals; original growth/falling mechanics are not recreated.
 - Several block textures are temporary vanilla placeholders.
 - Potent Sulfur is an approximation and needs in-game balance/behavior testing.
