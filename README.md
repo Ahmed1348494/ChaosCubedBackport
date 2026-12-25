@@ -11,7 +11,7 @@ A community Fabric backport project targeting **Minecraft Java 1.21.11**.
 - English and Arabic block names.
 - Basic block models, blockstates, and loot tables.
 - Experimental server-side Potent Sulfur effects: bubble particles, a surface status effect, and geyser-style upward impulses when water is above it and magma/lava is below.
-- Crafting recipes for Polished Sulfur, Sulfur Bricks, Potent Sulfur (from 9 Sulfur Blocks), Polished Cinnabar, and Cinnabar Bricks.
+- Crafting recipes for Polished Sulfur, Sulfur Bricks, Potent Sulfur (from 9 Sulfur Blocks), Polished Cinnabar, Cinnabar Bricks, and stonecutter recipes for both Chiseled blocks.
 
 ## Important status
 
