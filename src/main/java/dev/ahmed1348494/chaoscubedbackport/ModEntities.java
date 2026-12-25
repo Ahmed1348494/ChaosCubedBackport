@@ -1,5 +1,7 @@
 package dev.ahmed1348494.chaoscubedbackport;
 
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -30,6 +32,17 @@ public final class ModEntities {
                         .add(EntityAttributes.MOVEMENT_SPEED, 0.22)
                         .add(EntityAttributes.ATTACK_DAMAGE, 4.0)
         );
+
+        // Natural appearance in Overworld biomes; spawn egg remains available too.
+        BiomeModifications.addSpawn(
+                BiomeSelectors.foundInOverworld(),
+                SpawnGroup.MONSTER,
+                SULFUR_CUBE,
+                10,
+                1,
+                2
+        );
+
         ChaosCubedBackport.LOGGER.info("Registering Chaos Cubed entities");
     }
 
