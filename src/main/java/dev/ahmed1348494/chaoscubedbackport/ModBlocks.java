@@ -16,6 +16,14 @@ public final class ModBlocks {
     public static final Block CINNABAR_BLOCK = registerBlock("cinnabar_block");
     public static final Block POTENT_SULFUR_BLOCK = registerBlock("potent_sulfur_block");
 
+    // Decorative parts of the 26.2 Cinnabar and Sulfur block sets.
+    public static final Block POLISHED_SULFUR = registerBlock("polished_sulfur");
+    public static final Block SULFUR_BRICKS = registerBlock("sulfur_bricks");
+    public static final Block CHISELED_SULFUR = registerBlock("chiseled_sulfur");
+    public static final Block POLISHED_CINNABAR = registerBlock("polished_cinnabar");
+    public static final Block CINNABAR_BRICKS = registerBlock("cinnabar_bricks");
+    public static final Block CHISELED_CINNABAR = registerBlock("chiseled_cinnabar");
+
     private ModBlocks() {}
 
     private static Block registerBlock(String name) {
@@ -31,7 +39,13 @@ public final class ModBlocks {
             entries.add(SULFUR_BLOCK);
             entries.add(CINNABAR_BLOCK);
             entries.add(POTENT_SULFUR_BLOCK);
+            entries.add(POLISHED_SULFUR);
+            entries.add(SULFUR_BRICKS);
+            entries.add(CHISELED_SULFUR);
+            entries.add(POLISHED_CINNABAR);
+            entries.add(CINNABAR_BRICKS);
+            entries.add(CHISELED_CINNABAR);
         });
-        ChaosCubedBackport.LOGGER.info("Registered initial Chaos Cubed blocks.");
+        ChaosCubedBackport.LOGGER.info("Registered Chaos Cubed decorative block sets.");
     }
 }
