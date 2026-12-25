@@ -8,14 +8,14 @@ A community Fabric project targeting **Minecraft Java 1.21.11**. It is an experi
 - Arabic and English block/item translations, blockstates, models, loot tables, and crafting/stonecutter recipes.
 - Potent Sulfur experimental behavior: bubbles, connected-water nausea spread, and geyser-style impulses near magma/lava.
 - Sulfur Cube entity registration, spawn egg, custom texture/renderer, health/movement/attack attributes, Overworld spawn entries, and fire immunity.
-- Sulfur Cube can absorb a held block item and return it when sheared. Blocks containing block-entity data (such as containers) are refused to avoid losing stored data.
+- Sulfur Cube can absorb a held block item, display the carried block above itself, and return it when sheared. Blocks containing block-entity data (such as containers) are refused to avoid losing stored data.
 - Chaos Menu opens with **Right Shift**.
 - Training button grants Speed and Jump Boost for 60 seconds in singleplayer (requires cheats).
 - The menu's “Flight” button currently sends `/gamemode creative` in singleplayer (requires cheats); it is not a standalone flight toggle.
 
 ## Known limitations
 
-- The Sulfur Cube's carried block is stored and can be returned, but a dedicated visual rendering of the carried block is not currently confirmed.
+- The carried-block visual is implemented through the 1.21.11 render-command queue, but its appearance and positioning still need in-game visual testing.
 - Sulfur Spike currently reuses pointed-dripstone behavior and placeholder visuals; original growth/falling mechanics are not recreated.
 - Several block textures are temporary vanilla placeholders.
 - Potent Sulfur is an approximation and needs in-game balance/behavior testing.
