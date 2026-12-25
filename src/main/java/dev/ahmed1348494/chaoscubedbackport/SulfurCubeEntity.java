@@ -1,6 +1,7 @@
 package dev.ahmed1348494.chaoscubedbackport;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
@@ -34,13 +35,18 @@ public final class SulfurCubeEntity extends SlimeEntity {
     }
 
     public boolean hasAbsorbedBlock() {
-        return !this.dataTracker.get(HELD_BLOCK).isEmpty();
+        return getAbsorbedBlock() != Blocks.AIR;
     }
 
     public Block getAbsorbedBlock() {
         String id = this.dataTracker.get(HELD_BLOCK);
-        if (id.isEmpty()) return net.minecraft.block.Blocks.AIR;
-        return Registries.BLOCK.get(Identifier.tryParse(id));
+        if (id.isEmpty()) return Blocks.AIR;
+
+        Identifier identifier = Identifier.tryParse(id);
+        if (identifier == null || !Registries.BLOCK.containsId(identifier)) {
+            return Blocks.AIR;
+        }
+        return Registries.BLOCK.get(identifier);
     }
 
     private void setAbsorbedBlock(Block block) {
@@ -50,7 +56,12 @@ public final class SulfurCubeEntity extends SlimeEntity {
 
     private void removeAbsorbedBlock(PlayerEntity player) {
         Block block = getAbsorbedBlock();
-        if (block == net.minecraft.block.Blocks.AIR) return;
+        if (block == Blocks.AIR) {
+            this.dataTracker.set(HELD_BLOCK, "");
+            this.setAiDisabled(false);
+            return;
+        }
+
         ItemStack returned = new ItemStack(block);
         if (!player.getInventory().insertStack(returned)) {
             player.dropItem(returned, false);
@@ -73,8 +84,8 @@ public final class SulfurCubeEntity extends SlimeEntity {
 
         if (!hasAbsorbedBlock() && held.getItem() instanceof BlockItem blockItem) {
             Block block = blockItem.getBlock();
-            if (block.getDefaultState().isAir() || block == net.minecraft.block.Blocks.BEDROCK
-                    || block == net.minecraft.block.Blocks.BARRIER) {
+            if (block.getDefaultState().isAir() || block == Blocks.BEDROCK
+                    || block == Blocks.BARRIER) {
                 return ActionResult.PASS;
             }
             if (!this.getEntityWorld().isClient()) {
@@ -97,6 +108,10 @@ public final class SulfurCubeEntity extends SlimeEntity {
     protected void readCustomData(ReadView view) {
         super.readCustomData(view);
         String id = view.getString("AbsorbedBlock", "");
+        Identifier identifier = Identifier.tryParse(id);
+        if (identifier == null || !Registries.BLOCK.containsId(identifier)) {
+            id = "";
+        }
         this.dataTracker.set(HELD_BLOCK, id);
         this.setAiDisabled(!id.isEmpty());
     }
