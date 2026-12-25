@@ -16,8 +16,8 @@ A community Fabric project targeting **Minecraft Java 1.21.11**. It is an experi
 
 ## Known limitations
 
-- A dedicated carried-block visual is not yet confirmed in the current renderer; the carried block is stored and can be returned, and a proper visual pass remains on the roadmap.
-- Sulfur Spike currently reuses pointed-dripstone behavior and placeholder visuals; original growth/falling mechanics are not recreated.
+- The carried-block visual is implemented in the renderer, but its exact in-game position/appearance still needs visual testing.
+- Sulfur Spike currently reuses pointed-dripstone behavior with a placeholder cube model; its growth/falling appearance and behavior are not recreated.
 - Several block textures are temporary vanilla placeholders.
 - Potent Sulfur is an approximation and needs in-game balance/behavior testing.
 - Sulfur Caves world generation, exact entity archetypes/splitting/bucket/dispenser behavior, original sounds/music/advancement, and other 26.2 details remain incomplete.
