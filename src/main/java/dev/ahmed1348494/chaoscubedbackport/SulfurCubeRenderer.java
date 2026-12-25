@@ -8,6 +8,7 @@ import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.SlimeEntityRenderer;
 import net.minecraft.client.render.entity.state.SlimeEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.entity.mob.SlimeEntity;
 import net.minecraft.util.Identifier;
 
 public final class SulfurCubeRenderer extends SlimeEntityRenderer {
@@ -26,11 +27,11 @@ public final class SulfurCubeRenderer extends SlimeEntityRenderer {
     }
 
     @Override
-    public void render(SulfurCubeEntity entity, float yaw, float tickDelta,
+    public void render(SlimeEntity entity, float yaw, float tickDelta,
                        MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
         super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);
-        if (entity.hasAbsorbedBlock()) {
-            BlockState state = entity.getAbsorbedBlock().getDefaultState();
+        if (entity instanceof SulfurCubeEntity cube && cube.hasAbsorbedBlock()) {
+            BlockState state = cube.getAbsorbedBlock().getDefaultState();
             matrices.push();
             matrices.translate(0.0, 1.05, 0.0);
             matrices.scale(0.45F, 0.45F, 0.45F);
