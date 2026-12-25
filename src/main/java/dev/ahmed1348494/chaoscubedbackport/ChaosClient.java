@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactories;
-import net.minecraft.client.render.entity.SlimeEntityRenderer;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -18,7 +17,7 @@ public final class ChaosClient implements ClientModInitializer {
     public void onInitializeClient() {
         EntityRendererFactories.register(
                 ModEntities.SULFUR_CUBE,
-                context -> (EntityRenderer) new SlimeEntityRenderer(context)
+                context -> (EntityRenderer) new SulfurCubeRenderer(context)
         );
 
         KeyBinding.Category category = KeyBinding.Category.create(
