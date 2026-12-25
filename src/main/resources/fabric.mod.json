@@ -8,7 +8,8 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.ahmed1348494.chaoscubedbackport.ChaosCubedBackport"]
+    "main": ["dev.ahmed1348494.chaoscubedbackport.ChaosCubedBackport"],
+    "client": ["dev.ahmed1348494.chaoscubedbackport.ChaosClient"]
   },
   "depends": {
     "fabricloader": ">=0.18.4",
