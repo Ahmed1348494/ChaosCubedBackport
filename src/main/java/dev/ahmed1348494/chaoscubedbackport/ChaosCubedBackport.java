@@ -10,6 +10,7 @@ public final class ChaosCubedBackport implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Chaos Cubed Backport initialized. Feature implementations are under development.");
+        ModBlocks.initialize();
+        LOGGER.info("Chaos Cubed Backport initialized. Initial blocks are registered.");
     }
 }
