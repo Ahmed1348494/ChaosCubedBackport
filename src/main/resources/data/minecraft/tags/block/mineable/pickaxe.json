@@ -1,1 +1,27 @@
-{"replace":false,"values":["chaoscubedbackport:sulfur_spike"]}
+{
+  "replace": false,
+  "values": [
+    "chaoscubedbackport:sulfur_block",
+    "chaoscubedbackport:cinnabar_block",
+    "chaoscubedbackport:potent_sulfur_block",
+    "chaoscubedbackport:sulfur_spike",
+    "chaoscubedbackport:polished_sulfur",
+    "chaoscubedbackport:sulfur_bricks",
+    "chaoscubedbackport:chiseled_sulfur",
+    "chaoscubedbackport:polished_cinnabar",
+    "chaoscubedbackport:cinnabar_bricks",
+    "chaoscubedbackport:chiseled_cinnabar",
+    "chaoscubedbackport:polished_sulfur_stairs",
+    "chaoscubedbackport:polished_sulfur_slab",
+    "chaoscubedbackport:polished_sulfur_wall",
+    "chaoscubedbackport:sulfur_brick_stairs",
+    "chaoscubedbackport:sulfur_brick_slab",
+    "chaoscubedbackport:sulfur_brick_wall",
+    "chaoscubedbackport:polished_cinnabar_stairs",
+    "chaoscubedbackport:polished_cinnabar_slab",
+    "chaoscubedbackport:polished_cinnabar_wall",
+    "chaoscubedbackport:cinnabar_brick_stairs",
+    "chaoscubedbackport:cinnabar_brick_slab",
+    "chaoscubedbackport:cinnabar_brick_wall"
+  ]
+}
