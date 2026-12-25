@@ -1,7 +1,6 @@
 package dev.ahmed1348494.chaoscubedbackport;
 
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.mob.SlimeEntity;
 import net.minecraft.world.World;
 
@@ -11,8 +10,12 @@ public final class SulfurCubeEntity extends SlimeEntity {
         this.setSize(2, true);
     }
 
+    /**
+     * Sulfur Cubes are adapted to the hot environments around sulfur deposits.
+     * They cannot be damaged by fire or lava.
+     */
     @Override
-    public void tick() {
-        super.tick();
+    public boolean isFireImmune() {
+        return true;
     }
 }
