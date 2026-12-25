@@ -29,5 +29,6 @@
   "screen.chaoscubedbackport.menu.training_soon": "Training targets will be added in a later update",
   "screen.chaoscubedbackport.menu.close": "Close",
   "key.chaoscubedbackport.open_menu": "Open Chaos Menu",
-  "category.chaoscubedbackport": "Chaos Cubed Backport"
+  "category.chaoscubedbackport": "Chaos Cubed Backport",
+  "entity.chaoscubedbackport.sulfur_cube": "Sulfur Cube"
 }

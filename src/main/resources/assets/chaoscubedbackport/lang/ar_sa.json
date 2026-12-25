@@ -29,5 +29,6 @@
   "screen.chaoscubedbackport.menu.training_soon": "أهداف التدريب ستضاف في تحديث لاحق",
   "screen.chaoscubedbackport.menu.close": "إغلاق",
   "key.chaoscubedbackport.open_menu": "فتح قائمة الفوضى",
-  "category.chaoscubedbackport": "Chaos Cubed Backport"
+  "category.chaoscubedbackport": "Chaos Cubed Backport",
+  "entity.chaoscubedbackport.sulfur_cube": "مكعب الكبريت"
 }
