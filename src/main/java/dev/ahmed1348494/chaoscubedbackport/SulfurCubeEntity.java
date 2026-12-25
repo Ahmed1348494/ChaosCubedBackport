@@ -81,8 +81,10 @@ public final class SulfurCubeEntity extends SlimeEntity {
 
         if (!hasAbsorbedBlock() && held.getItem() instanceof BlockItem blockItem) {
             Block block = blockItem.getBlock();
+            // Block entities contain inventories or custom data that this simple
+            // block-only storage cannot preserve. Refuse them rather than deleting data.
             if (block.getDefaultState().isAir() || block == Blocks.BEDROCK
-                    || block == Blocks.BARRIER) {
+                    || block == Blocks.BARRIER || block.getDefaultState().hasBlockEntity()) {
                 return ActionResult.PASS;
             }
             if (!this.getEntityWorld().isClient()) {
