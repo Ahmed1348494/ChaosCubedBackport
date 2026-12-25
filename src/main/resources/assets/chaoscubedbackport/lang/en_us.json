@@ -21,6 +21,8 @@
   "block.chaoscubedbackport.cinnabar_brick_stairs": "Cinnabar Brick Stairs",
   "block.chaoscubedbackport.cinnabar_brick_slab": "Cinnabar Brick Slab",
   "block.chaoscubedbackport.cinnabar_brick_wall": "Cinnabar Brick Wall",
+  "item.chaoscubedbackport.sulfur_cube_spawn_egg": "Sulfur Cube Spawn Egg",
+  "entity.chaoscubedbackport.sulfur_cube": "Sulfur Cube",
   "screen.chaoscubedbackport.menu.title": "Chaos Menu",
   "screen.chaoscubedbackport.menu.flight": "Flight (Creative Mode)",
   "screen.chaoscubedbackport.menu.flight_sent": "Creative Mode command sent",

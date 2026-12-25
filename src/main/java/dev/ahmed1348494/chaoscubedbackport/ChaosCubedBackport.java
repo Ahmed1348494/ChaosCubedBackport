@@ -12,6 +12,7 @@ public final class ChaosCubedBackport implements ModInitializer {
     public void onInitialize() {
         ModBlocks.initialize();
         ModEntities.initialize();
+        ModItems.initialize();
         LOGGER.info("Chaos Cubed Backport initialized.");
     }
 }

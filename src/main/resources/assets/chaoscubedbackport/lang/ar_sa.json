@@ -21,6 +21,8 @@
   "block.chaoscubedbackport.cinnabar_brick_stairs": "درج طوب الزنجفر",
   "block.chaoscubedbackport.cinnabar_brick_slab": "بلاطة طوب الزنجفر",
   "block.chaoscubedbackport.cinnabar_brick_wall": "سور طوب الزنجفر",
+  "item.chaoscubedbackport.sulfur_cube_spawn_egg": "بيضة استدعاء مكعب الكبريت",
+  "entity.chaoscubedbackport.sulfur_cube": "مكعب الكبريت",
   "screen.chaoscubedbackport.menu.title": "قائمة الفوضى",
   "screen.chaoscubedbackport.menu.flight": "الطيران (وضع الإبداع)",
   "screen.chaoscubedbackport.menu.flight_sent": "تم إرسال أمر وضع الإبداع",
