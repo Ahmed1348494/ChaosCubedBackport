@@ -32,5 +32,7 @@
   "screen.chaoscubedbackport.menu.training_singleplayer": "التدريب متاح في عالمك الفردي فقط",
   "screen.chaoscubedbackport.menu.close": "إغلاق",
   "key.chaoscubedbackport.open_menu": "فتح قائمة الفوضى",
-  "category.chaoscubedbackport": "Chaos Cubed Backport"
+  "category.chaoscubedbackport": "Chaos Cubed Backport",
+  "item.chaoscubedbackport.sulfur_powder": "مسحوق الكبريت",
+  "item.chaoscubedbackport.cinnabar_shard": "شظية الزنجفر"
 }

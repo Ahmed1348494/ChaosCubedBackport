@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chaoscubedbackport:cinnabar_block"
+  ],
+  "result": {
+    "id": "chaoscubedbackport:cinnabar_shard",
+    "count": 9
+  }
+}

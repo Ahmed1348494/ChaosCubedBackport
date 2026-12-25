@@ -6,6 +6,7 @@ A community Fabric project targeting **Minecraft Java 1.21.11**. It is an experi
 
 - 22 registered Sulfur/Cinnabar blocks, including polished, brick, chiseled, stair, slab, and wall variants.
 - Arabic and English block/item translations, blockstates, models, loot tables, and crafting/stonecutter recipes.
+- Update 3 materials: Sulfur Powder and Cinnabar Shards, with item models, bilingual names, and reversible 9-to-1 block crafting recipes.
 - Potent Sulfur experimental behavior: bubbles, connected-water nausea spread, and geyser-style impulses near magma/lava.
 - Sulfur Cube entity registration, spawn egg, custom texture/renderer, tuned health/movement/attack/follow-range/knockback attributes, Overworld spawn entries, and fire immunity.
 - Sulfur Cube absorption/release interactions now have slime-block feedback sounds.

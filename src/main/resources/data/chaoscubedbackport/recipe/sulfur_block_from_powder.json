@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": "chaoscubedbackport:sulfur_powder"
+  },
+  "result": {
+    "id": "chaoscubedbackport:sulfur_block"
+  }
+}
