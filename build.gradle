@@ -37,3 +37,21 @@ java {
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
+
+// Validate every JSON resource before the normal Gradle check task.
+tasks.register('validateModJson') {
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        fileTree('src/main/resources').matching { include '**/*.json' }.files.each { jsonFile ->
+            try {
+                parser.parse(jsonFile)
+            } catch (Exception exception) {
+                throw new GradleException("Invalid JSON resource: ${jsonFile}", exception)
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('validateModJson')
+}
