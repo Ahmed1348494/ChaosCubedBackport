@@ -51,14 +51,12 @@ public final class SulfurCubeEntity extends SlimeEntity {
 
     private void setAbsorbedBlock(Block block) {
         this.dataTracker.set(HELD_BLOCK, Registries.BLOCK.getId(block).toString());
-        this.setAiDisabled(true);
     }
 
     private void removeAbsorbedBlock(PlayerEntity player) {
         Block block = getAbsorbedBlock();
         if (block == Blocks.AIR) {
             this.dataTracker.set(HELD_BLOCK, "");
-            this.setAiDisabled(false);
             return;
         }
 
@@ -67,7 +65,6 @@ public final class SulfurCubeEntity extends SlimeEntity {
             player.dropItem(returned, false);
         }
         this.dataTracker.set(HELD_BLOCK, "");
-        this.setAiDisabled(false);
     }
 
     @Override
@@ -113,7 +110,6 @@ public final class SulfurCubeEntity extends SlimeEntity {
             id = "";
         }
         this.dataTracker.set(HELD_BLOCK, id);
-        this.setAiDisabled(!id.isEmpty());
     }
 
     @Override
