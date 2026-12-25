@@ -5,7 +5,7 @@ import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.SlabBlock;
-import net.minecraft.block.StairBlock;
+import net.minecraft.block.StairsBlock;
 import net.minecraft.block.WallBlock;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -53,7 +53,7 @@ public final class ModBlocks {
     }
 
     private static Block registerStairs(String name, Block base) {
-        return register(name, new StairBlock(base.getDefaultState(), settings()));
+        return register(name, new StairsBlock(base.getDefaultState(), settings()));
     }
 
     private static Block registerSlab(String name) {
