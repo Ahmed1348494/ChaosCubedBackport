@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.PointedDripstoneBlock;
 import net.minecraft.block.SlabBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.block.WallBlock;
@@ -18,6 +19,7 @@ public final class ModBlocks {
     public static final Block SULFUR_BLOCK = registerBlock("sulfur_block");
     public static final Block CINNABAR_BLOCK = registerBlock("cinnabar_block");
     public static final Block POTENT_SULFUR_BLOCK = register("potent_sulfur_block", new PotentSulfurBlock(settings()));
+    public static final Block SULFUR_SPIKE = register("sulfur_spike", new PointedDripstoneBlock(settings()));
 
     public static final Block POLISHED_SULFUR = registerBlock("polished_sulfur");
     public static final Block SULFUR_BRICKS = registerBlock("sulfur_bricks");
@@ -76,6 +78,7 @@ public final class ModBlocks {
             entries.add(SULFUR_BLOCK);
             entries.add(CINNABAR_BLOCK);
             entries.add(POTENT_SULFUR_BLOCK);
+            entries.add(SULFUR_SPIKE);
             entries.add(POLISHED_SULFUR);
             entries.add(SULFUR_BRICKS);
             entries.add(CHISELED_SULFUR);

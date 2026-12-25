@@ -4,7 +4,8 @@ A community Fabric backport project targeting **Minecraft Java 1.21.11**.
 
 ## Current implementation
 
-- Sulfur Block, Cinnabar Block, and Potent Sulfur block registrations.
+- Sulfur Block, Cinnabar Block, Potent Sulfur, and Sulfur Spike block registrations.
+- Sulfur Spike uses Minecraft's pointed-dripstone block behavior (placement, shape states, and falling support); its current cube texture is a temporary placeholder.
 - Polished Sulfur, Sulfur Bricks, Chiseled Sulfur.
 - Polished Cinnabar, Cinnabar Bricks, Chiseled Cinnabar.
 - Stairs, slabs, and walls for polished and brick Sulfur/Cinnabar variants.
