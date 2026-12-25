@@ -11,6 +11,7 @@ public final class ChaosCubedBackport implements ModInitializer {
     @Override
     public void onInitialize() {
         ModBlocks.initialize();
-        LOGGER.info("Chaos Cubed Backport initialized. Initial blocks are registered.");
+        ModEntities.initialize();
+        LOGGER.info("Chaos Cubed Backport initialized.");
     }
 }
