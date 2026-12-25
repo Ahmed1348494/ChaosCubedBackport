@@ -13,6 +13,13 @@ A community Fabric backport project targeting **Minecraft Java 1.21.11**.
 - Experimental server-side Potent Sulfur effects: bubble particles, a surface status effect, and geyser-style upward impulses when water is above it and magma/lava is below.
 - Crafting recipes for Polished Sulfur, Sulfur Bricks, Potent Sulfur (from 9 Sulfur Blocks), Polished Cinnabar, Cinnabar Bricks, and stonecutter recipes for both Chiseled blocks.
 
+## Chaos Menu
+
+- Open the client menu with **Right Shift**.
+- The Flight button sends the vanilla `/gamemode creative` command in a singleplayer world. Cheats/commands must be enabled; this is not a separate flight ability.
+- Training mode is a placeholder for a future update. No automatic player-targeting combat feature is included.
+- The menu and its labels are available in Arabic and English.
+
 ## Important status
 
 This is an early work-in-progress, not a complete 26.2 backport. The current decorative blocks use temporary vanilla textures and still need in-game verification.
