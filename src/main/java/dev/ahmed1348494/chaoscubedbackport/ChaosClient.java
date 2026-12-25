@@ -4,7 +4,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactories;
 import net.minecraft.client.render.entity.SlimeEntityRenderer;
 import net.minecraft.client.util.InputUtil;
@@ -15,12 +14,10 @@ public final class ChaosClient implements ClientModInitializer {
     private static KeyBinding openMenuKey;
 
     @Override
-    @SuppressWarnings("unchecked")
     public void onInitializeClient() {
         EntityRendererFactories.register(
                 ModEntities.SULFUR_CUBE,
-                context -> (EntityRenderer<SulfurCubeEntity>) (EntityRenderer<?>)
-                        new SlimeEntityRenderer(context)
+                context -> new SlimeEntityRenderer<>(context)
         );
 
         KeyBinding.Category category = KeyBinding.Category.create(
