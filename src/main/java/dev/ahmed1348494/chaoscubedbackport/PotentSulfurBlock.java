@@ -10,10 +10,20 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
+import net.minecraft.fluid.Fluids;
+
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Map;
 
 public final class PotentSulfurBlock extends Block {
+    private static final Direction[] HORIZONTAL_DIRECTIONS = {
+            Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST
+    };
+
     public PotentSulfurBlock(Settings settings) {
         super(settings.ticksRandomly());
     }
@@ -35,11 +45,14 @@ public final class PotentSulfurBlock extends Block {
                 8, 0.25, Math.max(0.2, waterBlocks * 0.25), 0.25, 0.02);
 
         if (magmaBelow || lavaBelow) {
-            // Magma geysers erupt intermittently; lava geysers erupt on every random tick.
+            // Magma geysers erupt intermittently; lava geysers are checked on every random tick.
             if (lavaBelow || random.nextInt(4) == 0) {
+                world.spawnParticles(ParticleTypes.SPLASH,
+                        surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5,
+                        24, 0.35, 0.35, 0.35, 0.12);
                 world.spawnParticles(ParticleTypes.CLOUD,
                         surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5,
-                        18, 0.35, 0.15, 0.35, 0.04);
+                        8, 0.25, 0.1, 0.25, 0.02);
                 Box area = new Box(surface).expand(1.5, 2.0, 1.5);
                 for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, area, LivingEntity::isAlive)) {
                     entity.addVelocity(0.0, 0.65 + waterBlocks * 0.08, 0.0);
@@ -48,21 +61,55 @@ public final class PotentSulfurBlock extends Block {
             return;
         }
 
-        // A water-covered Potent Sulfur pool releases a short-lived nausea gas at the surface.
-        Box gasArea = new Box(surface).expand(3.0, 1.0, 3.0);
-        for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, gasArea, LivingEntity::isAlive)) {
-            entity.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 60, 0, false, false, true));
+        // Nausea gas follows connected surface water, up to three blocks from the source.
+        spreadGasAcrossWater(world, surface.down());
+    }
+
+    private static void spreadGasAcrossWater(ServerWorld world, BlockPos firstWater) {
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        Map<BlockPos, Integer> distances = new HashMap<>();
+        queue.add(firstWater);
+        distances.put(firstWater, 0);
+
+        while (!queue.isEmpty()) {
+            BlockPos waterPos = queue.removeFirst();
+            int distance = distances.get(waterPos);
+            if (!isWaterSource(world, waterPos)) {
+                continue;
+            }
+
+            BlockPos gasPos = waterPos.up();
+            world.spawnParticles(ParticleTypes.CLOUD,
+                    gasPos.getX() + 0.5, gasPos.getY() + 0.1, gasPos.getZ() + 0.5,
+                    3, 0.35, 0.12, 0.35, 0.008);
+
+            Box gasArea = new Box(gasPos).expand(0.45, 0.65, 0.45);
+            for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, gasArea, LivingEntity::isAlive)) {
+                entity.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 60, 0, false, false, true));
+            }
+
+            if (distance >= 3) {
+                continue;
+            }
+            for (Direction direction : HORIZONTAL_DIRECTIONS) {
+                BlockPos next = waterPos.offset(direction);
+                if (!distances.containsKey(next) && isWaterSource(world, next)) {
+                    distances.put(next, distance + 1);
+                    queue.addLast(next);
+                }
+            }
         }
-        world.spawnParticles(ParticleTypes.CLOUD,
-                surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5,
-                5, 0.7, 0.1, 0.7, 0.01);
+    }
+
+    private static boolean isWaterSource(World world, BlockPos pos) {
+        return world.getBlockState(pos).getFluidState().isStill()
+                && world.getBlockState(pos).getFluidState().isOf(Fluids.WATER);
     }
 
     private static int countWaterAbove(World world, BlockPos pos) {
         int count = 0;
         for (int i = 1; i <= 4; i++) {
-            if (world.getBlockState(pos.up(i)).getFluidState().isStill()
-                    && world.getBlockState(pos.up(i)).getFluidState().isOf(net.minecraft.fluid.Fluids.WATER)) {
+            if (isWaterSource(world, pos.up(i))) {
                 count++;
             } else {
                 break;

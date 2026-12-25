@@ -10,7 +10,7 @@ A community Fabric backport project targeting **Minecraft Java 1.21.11**.
 - Stairs, slabs, and walls for polished and brick Sulfur/Cinnabar variants.
 - English and Arabic block names.
 - Basic block models, blockstates, and loot tables.
-- Experimental server-side Potent Sulfur effects: bubble particles, a surface status effect, and geyser-style upward impulses when water is above it and magma/lava is below.
+- Experimental server-side Potent Sulfur effects: bubble particles, nausea gas that spreads across connected surface water up to three blocks from the source, and geyser-style upward impulses when water is above it and magma/lava is below.
 - Crafting recipes for Polished Sulfur, Sulfur Bricks, Potent Sulfur (from 9 Sulfur Blocks), Polished Cinnabar, Cinnabar Bricks, and stonecutter recipes for both Chiseled blocks.
 
 ## Chaos Menu
@@ -24,7 +24,7 @@ A community Fabric backport project targeting **Minecraft Java 1.21.11**.
 
 This is an early work-in-progress, not a complete 26.2 backport. The current decorative blocks use temporary vanilla textures and still need in-game verification.
 
-The Potent Sulfur behavior is an early approximation and still needs in-game testing and tuning; it does not yet reproduce every detail of the vanilla feature.
+The Potent Sulfur behavior is still an approximation and needs in-game testing. Connected-water gas spread and water-style geyser particles are implemented, but eruption timing, sounds, sculk game events, and exact vanilla behavior are not complete.
 
 The following major 26.2 features are **not implemented yet**:
 
