@@ -27,8 +27,9 @@
   "screen.chaoscubedbackport.menu.flight": "Flight (Creative Mode)",
   "screen.chaoscubedbackport.menu.flight_sent": "Creative Mode command sent",
   "screen.chaoscubedbackport.menu.flight_singleplayer": "Flight is available in your singleplayer world only",
-  "screen.chaoscubedbackport.menu.training": "Training Mode (Coming Soon)",
-  "screen.chaoscubedbackport.menu.training_soon": "Training targets will be added in a later update",
+  "screen.chaoscubedbackport.menu.training": "Training Mode",
+  "screen.chaoscubedbackport.menu.training_enabled": "Speed and Jump Boost enabled for one minute",
+  "screen.chaoscubedbackport.menu.training_singleplayer": "Training is available in your singleplayer world only",
   "screen.chaoscubedbackport.menu.close": "Close",
   "key.chaoscubedbackport.open_menu": "Open Chaos Menu",
   "category.chaoscubedbackport": "Chaos Cubed Backport"

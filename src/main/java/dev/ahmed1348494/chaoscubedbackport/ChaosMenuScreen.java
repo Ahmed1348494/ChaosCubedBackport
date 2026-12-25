@@ -30,7 +30,18 @@ public final class ChaosMenuScreen extends Screen {
 
         this.addDrawableChild(ButtonWidget.builder(
                 Text.translatable("screen.chaoscubedbackport.menu.training"),
-                button -> button.setMessage(Text.translatable("screen.chaoscubedbackport.menu.training_soon"))
+                button -> {
+                    if (this.client != null && this.client.player != null
+                            && this.client.isInSingleplayer()) {
+                        this.client.player.networkHandler.sendChatCommand(
+                                "effect give @s minecraft:speed 60 1 true");
+                        this.client.player.networkHandler.sendChatCommand(
+                                "effect give @s minecraft:jump_boost 60 1 true");
+                        button.setMessage(Text.translatable("screen.chaoscubedbackport.menu.training_enabled"));
+                    } else {
+                        button.setMessage(Text.translatable("screen.chaoscubedbackport.menu.training_singleplayer"));
+                    }
+                }
         ).dimensions(centerX - 110, centerY, 220, 20).build());
 
         this.addDrawableChild(ButtonWidget.builder(

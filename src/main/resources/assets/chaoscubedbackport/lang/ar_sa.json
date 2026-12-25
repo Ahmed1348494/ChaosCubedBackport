@@ -27,8 +27,9 @@
   "screen.chaoscubedbackport.menu.flight": "الطيران (وضع الإبداع)",
   "screen.chaoscubedbackport.menu.flight_sent": "تم إرسال أمر وضع الإبداع",
   "screen.chaoscubedbackport.menu.flight_singleplayer": "الطيران متاح في عالمك الفردي فقط",
-  "screen.chaoscubedbackport.menu.training": "وضع التدريب (قريبًا)",
-  "screen.chaoscubedbackport.menu.training_soon": "أهداف التدريب ستضاف في تحديث لاحق",
+  "screen.chaoscubedbackport.menu.training": "وضع التدريب",
+  "screen.chaoscubedbackport.menu.training_enabled": "تم تفعيل السرعة والقفز لمدة دقيقة",
+  "screen.chaoscubedbackport.menu.training_singleplayer": "التدريب متاح في عالمك الفردي فقط",
   "screen.chaoscubedbackport.menu.close": "إغلاق",
   "key.chaoscubedbackport.open_menu": "فتح قائمة الفوضى",
   "category.chaoscubedbackport": "Chaos Cubed Backport"
