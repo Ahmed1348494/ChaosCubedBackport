@@ -64,7 +64,7 @@ public final class SulfurCubeEntity extends SlimeEntity {
         ItemStack held = player.getStackInHand(hand);
 
         if (hasAbsorbedBlock() && held.isOf(Items.SHEARS)) {
-            if (!this.getEntityWorld().isClient) {
+            if (!this.getEntityWorld().isClient()) {
                 removeAbsorbedBlock(player);
                 held.damage(1, player);
             }
@@ -77,7 +77,7 @@ public final class SulfurCubeEntity extends SlimeEntity {
                     || block == net.minecraft.block.Blocks.BARRIER) {
                 return ActionResult.PASS;
             }
-            if (!this.getEntityWorld().isClient) {
+            if (!this.getEntityWorld().isClient()) {
                 setAbsorbedBlock(block);
                 if (!player.isCreative()) held.decrement(1);
             }
