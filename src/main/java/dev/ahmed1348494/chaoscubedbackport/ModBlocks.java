@@ -13,13 +13,17 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 
 public final class ModBlocks {
     public static final Block SULFUR_BLOCK = registerBlock("sulfur_block");
     public static final Block CINNABAR_BLOCK = registerBlock("cinnabar_block");
-    public static final Block POTENT_SULFUR_BLOCK = register("potent_sulfur_block", new PotentSulfurBlock(settings()));
-    public static final Block SULFUR_SPIKE = register("sulfur_spike", new PointedDripstoneBlock(settings()));
+    public static final Block POTENT_SULFUR_BLOCK = register("potent_sulfur_block",
+            new PotentSulfurBlock(settings("potent_sulfur_block")));
+    public static final Block SULFUR_SPIKE = register("sulfur_spike",
+            new PointedDripstoneBlock(settings("sulfur_spike")));
 
     public static final Block POLISHED_SULFUR = registerBlock("polished_sulfur");
     public static final Block SULFUR_BRICKS = registerBlock("sulfur_bricks");
@@ -28,7 +32,6 @@ public final class ModBlocks {
     public static final Block CINNABAR_BRICKS = registerBlock("cinnabar_bricks");
     public static final Block CHISELED_CINNABAR = registerBlock("chiseled_cinnabar");
 
-    // Slabs, stairs and walls for the polished and brick variants.
     public static final Block POLISHED_SULFUR_STAIRS = registerStairs("polished_sulfur_stairs", POLISHED_SULFUR);
     public static final Block POLISHED_SULFUR_SLAB = registerSlab("polished_sulfur_slab");
     public static final Block POLISHED_SULFUR_WALL = registerWall("polished_sulfur_wall");
@@ -45,31 +48,40 @@ public final class ModBlocks {
 
     private ModBlocks() {}
 
-    private static AbstractBlock.Settings settings() {
-        return AbstractBlock.Settings.copy(Blocks.STONE).strength(3.0f, 6.0f);
+    private static AbstractBlock.Settings settings(String name) {
+        Identifier id = Identifier.of(ChaosCubedBackport.MOD_ID, name);
+        RegistryKey<Block> key = RegistryKey.of(RegistryKeys.BLOCK, id);
+        return AbstractBlock.Settings.copy(Blocks.STONE)
+                .strength(3.0f, 6.0f)
+                .registryKey(key);
     }
 
     private static Block registerBlock(String name) {
-        Block block = new Block(settings());
-        return register(name, block);
+        return register(name, new Block(settings(name)));
     }
 
     private static Block registerStairs(String name, Block base) {
-        return register(name, new StairsBlock(base.getDefaultState(), settings()));
+        return register(name, new StairsBlock(base.getDefaultState(), settings(name)));
     }
 
     private static Block registerSlab(String name) {
-        return register(name, new SlabBlock(settings()));
+        return register(name, new SlabBlock(settings(name)));
     }
 
     private static Block registerWall(String name) {
-        return register(name, new WallBlock(settings()));
+        return register(name, new WallBlock(settings(name)));
     }
 
     private static Block register(String name, Block block) {
         Identifier id = Identifier.of(ChaosCubedBackport.MOD_ID, name);
-        Registry.register(Registries.BLOCK, id, block);
-        Registry.register(Registries.ITEM, id, new BlockItem(block, new Item.Settings()));
+        RegistryKey<Block> blockKey = RegistryKey.of(RegistryKeys.BLOCK, id);
+        RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, id);
+
+        Registry.register(Registries.BLOCK, blockKey, block);
+        Item.Settings itemSettings = new Item.Settings()
+                .useBlockPrefixedTranslationKey()
+                .registryKey(itemKey);
+        Registry.register(Registries.ITEM, itemKey, new BlockItem(block, itemSettings));
         return block;
     }
 
